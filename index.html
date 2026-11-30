@@ -18,6 +18,7 @@
   --accent: #C8321B;
   --accent-ink: #FFFFFF;
   --teal: #0E6B6B;
+  --teal-ink: #FFFFFF;
   --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
   --font-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
   color-scheme: light;
@@ -31,7 +32,7 @@
     --line: #244042;
     --accent: #FF6B4A;
     --accent-ink: #1A0A06;
-    --teal: #4FC3B8;
+    --teal: #4FC3B8; --teal-ink: #06201E;
     color-scheme: dark;
   }
 }
@@ -43,7 +44,7 @@
   --line: #244042;
   --accent: #FF6B4A;
   --accent-ink: #1A0A06;
-  --teal: #4FC3B8;
+  --teal: #4FC3B8; --teal-ink: #06201E;
   color-scheme: dark;
 }
 
@@ -118,11 +119,13 @@ section { padding: 72px 0 0; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .chips li { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 0.93rem; }
+.chips.tools li { background: var(--teal); border-color: var(--teal); color: var(--teal-ink); font-weight: 700; }
 .stack { display: flex; flex-direction: column; gap: 22px; margin-top: 8px; }
 .stack h3 { font-size: 1rem; margin-bottom: 10px; }
 
 /* galleries */
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.grid.duo { grid-template-columns: repeat(2, 1fr); max-width: 760px; }
 .tile { margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .tile .frame { aspect-ratio: 3 / 4; overflow: hidden; border-radius: 6px; background: var(--surface); }
 .tile img, .tile video { width: 100%; height: 100%; object-fit: cover; }
@@ -134,6 +137,7 @@ section { padding: 72px 0 0; }
 .contact { margin-top: 72px; padding: 56px 0; background: var(--surface); border-top: 1px solid var(--line); }
 .contact .wrap { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
 .contact p { color: var(--muted); max-width: 56ch; }
+.contact .email-line { font-weight: 500; color: var(--ink); }
 footer { padding: 24px 0 40px; font-size: 0.88rem; color: var(--muted); }
 
 .intro-row { display: flex; align-items: center; gap: 16px; }
@@ -238,7 +242,7 @@ footer { padding: 24px 0 40px; font-size: 0.88rem; color: var(--muted); }
     <div class="wrap">
       <ul>
         <li><strong>10 years</strong><span>in the travel industry</span></li>
-        <li><strong>250+</strong><span>Europe packages sold</span></li>
+        <li><strong>250+</strong><span>holiday packages sold, all destinations</span></li>
         <li><strong>MBA</strong><span>Marketing and PR, XIBMS Bengaluru</span></li>
         <li><strong>Amadeus</strong><span>and Galileo, hands-on</span></li>
       </ul>
@@ -312,7 +316,7 @@ footer { padding: 24px 0 40px; font-size: 0.88rem; color: var(--muted); }
         </div>
         <div>
           <h3>Tools</h3>
-          <ul class="chips">
+          <ul class="chips tools">
             <li>Amadeus</li>
             <li>Galileo</li>
             <li>Expedia</li>
@@ -363,7 +367,7 @@ footer { padding: 24px 0 40px; font-size: 0.88rem; color: var(--muted); }
           <div class="frame">
             <video src="sunset.mp4" poster="sunset.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A deep red sun sinking into dark clouds over the sea"></video>
           </div>
-          <figcaption>Sunset, still moving</figcaption>
+          <figcaption>Sunset in Phuket</figcaption>
         </figure>
       </div>
     </div>
@@ -382,7 +386,7 @@ footer { padding: 24px 0 40px; font-size: 0.88rem; color: var(--muted); }
       <div class="grid">
         <figure class="tile">
           <div class="frame"><img src="bao.jpg" width="1050" height="1400" alt="A homemade steamed bao bun held in one hand, filled with vegetables and a creamy orange sauce" loading="lazy"></div>
-          <figcaption>Homemade bao, filled and sauced</figcaption>
+          <figcaption>Homemade bao</figcaption>
         </figure>
         <figure class="tile">
           <div class="frame"><img src="loaf.jpg" width="1050" height="1400" alt="A loaf cake in a glass dish topped with walnuts and chunks of dark chocolate" loading="lazy"></div>
@@ -390,7 +394,7 @@ footer { padding: 24px 0 40px; font-size: 0.88rem; color: var(--muted); }
         </figure>
         <figure class="tile">
           <div class="frame"><img src="noodles.jpg" width="1050" height="1400" alt="A blue patterned bowl of creamy noodles topped with crushed peanuts and spring onion, with chopsticks and a candle" loading="lazy"></div>
-          <figcaption>Creamy peanut noodles by candlelight</figcaption>
+          <figcaption>Creamy peanut noodles</figcaption>
         </figure>
       </div>
     </div>
@@ -433,8 +437,12 @@ footer { padding: 24px 0 40px; font-size: 0.88rem; color: var(--muted); }
     </div>
     <p class="kicker">Contact</p>
     <h2>Let's talk</h2>
-    <p>I'm open to travel, marketing and PR roles, in Bangalore or remote. The quickest way to reach me is on LinkedIn.</p>
-    <a class="btn primary" href="https://www.linkedin.com/in/meghna-parwani-700120142" target="_blank" rel="noopener">Message me on LinkedIn</a>
+    <p>I'm open to travel, marketing and PR roles, in Bangalore or remote. You can reach me by email or on LinkedIn.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:meghnap1223@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/meghna-parwani-700120142" target="_blank" rel="noopener">Message me on LinkedIn</a>
+    </div>
+    <p class="email-line">meghnap1223@gmail.com</p>
   </div>
 </div>
 
